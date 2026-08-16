@@ -1,8 +1,10 @@
 # XRAY · 深度拆解机
 
-一个 [Claude Code](https://docs.anthropic.com/en/docs/claude-code) Skill。基于 Epiplexity 原理做三轮认知压缩，把一份材料拆到结构层——然后判断它**欠不欠你一笔行动债**。
+一个平台无关的 AI 拆解流程。基于 Epiplexity 原理做三轮认知压缩，把一份材料拆到结构层——然后判断它**欠不欠你一笔行动债**。
 
-Fork 自 [lijigang/ljg-skill-xray-book](https://github.com/lijigang/ljg-skill-xray-book)，MIT。三轮压缩和餐巾纸输出的方法论都来自原作者，这个 fork 只改了出口。
+Claude Code、Codex、以及任何能读 Markdown 的 agent 都能用，见 [不绑平台](#不绑平台)。
+
+Fork 自 [lijigang/ljg-skill-xray-book](https://github.com/lijigang/ljg-skill-xray-book)，MIT。三轮压缩和餐巾纸输出的方法论都来自原作者，这个 fork 只改了出口，并把它从 Claude Code 插件格式里解耦出来。
 
 ## 为什么要 fork
 
@@ -54,7 +56,20 @@ Fork 自 [lijigang/ljg-skill-xray-book](https://github.com/lijigang/ljg-skill-xr
 
 「完成判定」必须可验证。「理解透彻」不合格。
 
-## 安装
+## 不绑平台
+
+方法论全部在根目录的 **[`PROMPT.md`](PROMPT.md)** 里，是一个平台无关的纯 Markdown 文件，不依赖任何厂商的工具名或插件格式。各平台的接入只是外面那层壳。
+
+```
+PROMPT.md                        <- 唯一方法论来源，改这个
+adapters/claude-code/            <- 只有一段 frontmatter
+scripts/build.sh                 <- 把 frontmatter + PROMPT.md 拼成各平台文件
+skills/xray/SKILL.md             <- 生成物，不要手改
+```
+
+改完 `PROMPT.md` 跑一下 `./scripts/build.sh` 即可，各平台不会漂移。
+
+### Claude Code
 
 ```bash
 /plugin marketplace add arinwu111/xray-skill
@@ -63,6 +78,20 @@ Fork 自 [lijigang/ljg-skill-xray-book](https://github.com/lijigang/ljg-skill-xr
 ```bash
 /plugin install xray
 ```
+
+### Codex
+
+把 `PROMPT.md` 放进 Codex CLI 的自定义 prompt 目录即可，文件名就是命令名：
+
+```bash
+cp PROMPT.md ~/.codex/prompts/xray.md
+```
+
+（不同版本的 Codex 目录可能不同，以你本地 `~/.codex/` 的实际结构为准。也可以直接把内容并进项目的 `AGENTS.md`。）
+
+### 其他任何 agent / 纯聊天
+
+`PROMPT.md` 全文粘进去，然后跟一句「按这套流程拆下面这份材料」。没有文件写入能力的环境（网页版聊天）会跳过步骤 4，其余步骤照常。
 
 ## 使用
 
@@ -78,8 +107,8 @@ Fork 自 [lijigang/ljg-skill-xray-book](https://github.com/lijigang/ljg-skill-xr
 
 ## 用之前改两处
 
-1. **输出路径**。`skills/xray/SKILL.md` 步骤 4 里写死了 `~/Documents/拆书笔记/`，改成你自己的笔记库。
-2. **任务系统**。TRACK B 的写入用的是 [lark-cli](https://github.com/larksuite)（飞书任务），这是可选依赖。没装也能用——skill 会照常生成交付清单写进文件，然后明确告诉你任务没建成，不会静默跳过。想接别的（Todoist、Things、Reminders、日历），改步骤 2.3 那一段命令即可，上下文契约是一样的：产物名 + 完成判定 + 预估工时 + 截止日。
+1. **输出路径**。`PROMPT.md` 步骤 4 的默认路径是 `~/Documents/拆书笔记/`，改成你自己的笔记库。
+2. **任务系统**。步骤 2.3 定义的是一份映射契约（产物 → 标题，完成判定 + 预估工时 + 来源 → 描述，截止 → 截止日），不绑定具体工具。仓库里给的参考实现是 [lark-cli](https://github.com/larksuite)（飞书任务），换成 Todoist、Things、Reminders、Notion、日历都只是改那一段命令。**这是可选依赖**——没配也能用，会照常生成交付清单写进文件，然后明确告诉你任务没建成，不会静默跳过。
 
 ## 输出结构
 
