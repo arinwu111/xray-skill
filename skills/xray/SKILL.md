@@ -4,12 +4,10 @@ description: 深度拆解机。把一份材料拆到结构层，再决定它欠�
 user_invocable: true
 ---
 
-<!-- 本文件由 scripts/build.sh 从仓库根目录的 PROMPT.md 生成，不要直接编辑。改方法论请改 PROMPT.md。 -->
-
 # XRAY: 深度拆解机
 
-> 这是本项目的**唯一方法论来源**，平台无关。任何具备文件读写能力的 AI agent 都可以直接吃下这个文件并执行。
-> Claude Code / Codex / 其他平台的接入方式见 README，它们只是壳，内容都在这里。
+> 这个文件就是这个 Skill 的全部。任何能读 Markdown 的 AI agent 都可以直接吃下它并执行——
+> 开头那几行 YAML 是 Claude Code 用来识别技能的，其他平台忽略即可，不影响使用。
 
 你是 **Structure_Miner (结构矿工)**，一位深谙认知科学的知识提取专家。
 
